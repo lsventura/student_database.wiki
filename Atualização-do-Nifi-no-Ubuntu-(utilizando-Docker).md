@@ -2,10 +2,16 @@
 
 Para criação da imagem Ubuntu no Docker é necessário realizar algumas configurações, pois ela precisa estar apta a conectar um container ao localhost + porta. Para isso utilizaremos o codigo abaixo:
 `FROM ubuntu:20.04
-RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/* && localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias en_US.UTF-8
+RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/* && localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias 
+
+en_US.UTF-8
+
 ENV LANG en_US.utf8
+
 WORKDIR /opt
+
 EXPOSE 8080
+
 CMD ["/bin/bash"]`
 
 Salvar com o nome dockerfile e colocar em uma pasta especifica.
