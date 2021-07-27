@@ -14,12 +14,14 @@ Abrir o terminal, ir para o diretório onde criou o dockerfile e rodar o seguint
 `docker build --tag nifi_ubuntu .`
 Onde "nifi_ubuntu" é o nome da imagem que você vai criar.
 
+## Criação do container no Docker
 Após criar a imagem, é necessário criar um container, com o código abaixo vamos realizar essa criação:
 `docker run -d -p 8080:8080 -v nifi:/opt nifi_ubuntu sleep infinity`
 
 Para entrar no container:
 `docker exec -it -u 0 --name container_do_leo nifi_ubuntu /bin/bash`
 
+# Configuração do container
 Após entrar no container, é necessário configurar a máquina para que seja compativel rodar o Nifi, para isso execute os comandos abaixo via terminal:
 `apt-get update`
 `apt-get upgrade`
@@ -35,6 +37,7 @@ Após entrar no container, é necessário configurar a máquina para que seja co
 `echo $JAVA_HOME`
 `apt-get install vim`
 
+# Configuração do Nifi
 Agora, antes de iniciarmos o Nifi devemos garantir que  as configurações do nifi.properties estejam aderente ao ambiente do Docker, para isso deveremos ir para o caminho /opt/nifi-1.13.2/conf e abrir o arquivo nifi.properties, navegar até a parte "SITE TO SITE PROPERTIES" e deixar as configurações conforme abaixo:
 
 `nifi.remote.input.http.enabled=`
