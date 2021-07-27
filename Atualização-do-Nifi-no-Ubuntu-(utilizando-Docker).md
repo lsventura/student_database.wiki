@@ -52,4 +52,23 @@ Agora, antes de iniciarmos o Nifi devemos garantir que  as configurações do ni
 Salve e depois vá para /opt/nifi-1.12.0/bin e digite o comando `./nifi.sh start` para iniciar o Nifi, navegue ate http://localhost:8080/nifi/ para visualizar o Dataflow.
 
 ## Upgrade do Nifi
+Agora devemos baixar a última versão da nifi e colocar na pasta raiz que a versão atual do nifi foi instalada:
+`cd /opt/`
+`wget https://archive.apache.org/dist/nifi/1.13.2/nifi-1.13.2-bin.tar.gz`
+`tar -xvf nifi-1.13.2-bin.tar.gz`
+
+Editar o arquivo /opt/nifi-13.2/conf/nifi.properties e alterar as configuraçoes abaixo:
+`nifi.remote.input.http.enabled=`
+`nifi.remote.input.secure=`
+`nifi.web.http.host=0.0.0.0`
+`nifi.web.http.port=8080`
+
+Copiar os arquivos abaixo da versão anterior para nova versão:
+`cp -rf /opt/nifi-1.12.0/flowfile_repository/ /opt/nifi-1.13.2/`
+`cp -rf /opt/nifi-1.12.0/database_repository/ /opt/nifi-1.13.2/`
+`cp -rf /opt/nifi-1.12.0/conf/flow.xml.gz /opt/nifi-1.13.2/conf`
+
+Verificar se tem alguma diferença entre as versões nos arquivos mencionados no link: https://cwiki.apache.org/confluence/display/NIFI/1.x.0+to+1.x.0+Upgrade
+
+
 
