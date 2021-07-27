@@ -49,6 +49,9 @@ Agora, antes de iniciarmos o Nifi devemos garantir que  as configurações do ni
 `nifi.web.http.host=0.0.0.0`
 `nifi.web.http.port=8080`
 
+No final você deve ter algo como:
+![](https://ibb.co/26LF7YZ)
+
 Salve e depois vá para /opt/nifi-1.12.0/bin e digite o comando `./nifi.sh start` para iniciar o Nifi, navegue ate http://localhost:8080/nifi/ para visualizar o Dataflow.
 
 ## Upgrade do Nifi
