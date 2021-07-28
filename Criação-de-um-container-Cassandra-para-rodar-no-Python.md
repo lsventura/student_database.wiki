@@ -56,3 +56,5 @@ Para rodar a função basta colocar a query dentro de uma string e executar a fu
                 })
         
     result.sort(key=lambda x: x['created_at'])
+
+Biografia: https://medium.com/swlh/building-a-python-data-pipeline-to-apache-cassandra-on-a-docker-container-fc757fbfafdd
