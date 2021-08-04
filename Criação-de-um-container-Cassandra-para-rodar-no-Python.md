@@ -7,7 +7,7 @@ Para visualizar as imagens baixadas: `docker images`
 
 Para conseguirmos acesso no cassandra pelo python, devemos informar as configurações de HOST e PORT, pois assim facilita na hora da configuração.
 Vamos criar o container, caso abaixo vamos colocar na porta 9042 e no IP 127.0.0.1(localhost):
-`docker run --name cassandra -p 127.0.0.1:9042:9042 -e CASSANDRA_CLUSTER_NAME=MyCluster -e CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch -e CASSANDRA_DC=datacenter1 -d cassandra`
+ - docker run --name cassandra -p 127.0.0.1:9042:9042 -e CASSANDRA_CLUSTER_NAME=MyCluster -e CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch -e CASSANDRA_DC=datacenter1 -d cassandra
 
 Agora vamos entrar no container: `docker exec -it -u 0 cassandra /bin/bash`
 Para executar o db do cassandra você deve digitar a seguinte palavra dentro do container: `cqlsh`
